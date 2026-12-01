@@ -3783,14 +3783,14 @@
       "mogas95": 112,
       "mogas95Source": "cme",
       "mogas95Usd": 118.469,
-      "gasoil": 129.5,
+      "gasoil": 129.6,
       "gasoilSource": "cme",
       "gasoilUsd": 137.035,
-      "fxAudUsd": 0.665469
+      "fxAudUsd": 0.665247
     }
   ],
   "lastFetch": {
-    "at": "2026-12-01T09:18:58.354Z",
+    "at": "2026-12-01T10:00:09.646Z",
     "liveIso": "2026-12-01",
     "mogas95Usd": 118.469,
     "gasoilUsd": 137.035,
@@ -3798,5 +3798,5 @@
     "mogasCmeDays": 52,
     "gasoilCmeDays": 52
   },
-  "lagCalibUpdated": "2026-12-01T09:18:58.602Z"
+  "lagCalibUpdated": "2026-12-01T10:00:09.833Z"
 }
