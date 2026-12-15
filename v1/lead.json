@@ -3831,21 +3831,21 @@
     {
       "date": "2026-12-06",
       "mogas95": 94.3,
-      "mogas95Source": "brent_extend",
+      "mogas95Source": "brent_reshape",
       "mogas95Usd": 99.256,
       "gasoil": 130.8,
-      "gasoilSource": "brent_extend",
+      "gasoilSource": "brent_reshape",
       "gasoilUsd": 137.674,
       "fxAudUsd": 0.66204
     },
     {
       "date": "2026-12-07",
-      "mogas95": 92.5,
-      "mogas95Source": "brent_extend",
-      "mogas95Usd": 96.86,
-      "gasoil": 128.3,
-      "gasoilSource": "brent_extend",
-      "gasoilUsd": 134.348,
+      "mogas95": 94.5,
+      "mogas95Source": "brent_reshape",
+      "mogas95Usd": 98.955,
+      "gasoil": 128.6,
+      "gasoilSource": "brent_reshape",
+      "gasoilUsd": 134.662,
       "fxAudUsd": 0.658631
     },
     {
@@ -3900,37 +3900,37 @@
     },
     {
       "date": "2026-12-13",
-      "mogas95": 87.2,
+      "mogas95": 95,
       "mogas95Source": "brent_extend",
-      "mogas95Usd": 90.013,
-      "gasoil": 121,
+      "mogas95Usd": 98.064,
+      "gasoil": 122.1,
       "gasoilSource": "brent_extend",
-      "gasoilUsd": 124.903,
+      "gasoilUsd": 126.038,
       "fxAudUsd": 0.64927
     },
     {
       "date": "2026-12-14",
-      "mogas95": 87.3,
+      "mogas95": 95,
       "mogas95Source": "brent_extend",
-      "mogas95Usd": 90.541,
-      "gasoil": 121,
+      "mogas95Usd": 98.527,
+      "gasoil": 122.1,
       "gasoilSource": "brent_extend",
-      "gasoilUsd": 125.492,
+      "gasoilUsd": 126.633,
       "fxAudUsd": 0.652333
     },
     {
       "date": "2026-12-15",
-      "mogas95": 115.6,
+      "mogas95": 115.7,
       "mogas95Source": "cme",
       "mogas95Usd": 118.469,
-      "gasoil": 125.6,
+      "gasoil": 125.8,
       "gasoilSource": "cme",
       "gasoilUsd": 128.789,
-      "fxAudUsd": 0.64487
+      "fxAudUsd": 0.643915
     }
   ],
   "lastFetch": {
-    "at": "2026-12-15T14:56:02.855Z",
+    "at": "2026-12-15T15:31:17.122Z",
     "liveIso": "2026-12-15",
     "mogas95Usd": 118.469,
     "gasoilUsd": 128.789,
@@ -3938,5 +3938,5 @@
     "mogasCmeDays": 62,
     "gasoilCmeDays": 62
   },
-  "lagCalibUpdated": "2026-12-15T14:56:03.040Z"
+  "lagCalibUpdated": "2026-12-15T15:31:17.293Z"
 }

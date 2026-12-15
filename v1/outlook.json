@@ -453,12 +453,20 @@
       "tgp": 181.7,
       "gasoil": 130.8,
       "gasoilSource": "aip"
+    },
+    {
+      "weekEnding": "2026-12-11",
+      "mogas95": 95,
+      "source": "aip",
+      "tgp": 186.2,
+      "gasoil": 122.1,
+      "gasoilSource": "aip"
     }
   ],
   "lastFetch": {
-    "at": "2026-12-15T14:56:02.620Z",
-    "pdfCandidates": 24,
-    "pdfsParsed": 0,
-    "parsedRows": 0
+    "at": "2026-12-15T15:31:16.906Z",
+    "pdfCandidates": 59,
+    "pdfsParsed": 59,
+    "parsedRows": 118
   }
 }
