@@ -1,7 +1,7 @@
 {
   "v": 2,
   "source": "lead.json vs live scoped state means (all state×scope×fuel)",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "windowDays": 180,
   "scopes": [
     "metro",
@@ -42,9 +42,9 @@
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
-            "lag": 14,
-            "corr": 0.408,
-            "n": 23
+            "lag": 15,
+            "corr": 0.328,
+            "n": 22
           },
           "pairs": 90,
           "days": 90
@@ -57,9 +57,9 @@
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
-            "lag": 14,
-            "corr": 0.408,
-            "n": 23
+            "lag": 15,
+            "corr": 0.328,
+            "n": 22
           },
           "pairs": 90,
           "days": 90
@@ -73,7 +73,7 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 15,
-            "corr": 0.403,
+            "corr": 0.335,
             "n": 22
           },
           "pairs": 90,
@@ -88,7 +88,7 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 15,
-            "corr": 0.402,
+            "corr": 0.328,
             "n": 22
           },
           "pairs": 90,
@@ -102,9 +102,9 @@
           "source": "daily",
           "leadKey": "gasoil",
           "turns": {
-            "lag": 14,
-            "corr": 0.488,
-            "n": 25
+            "lag": 19,
+            "corr": 0.486,
+            "n": 23
           },
           "pairs": 90,
           "days": 90
@@ -118,8 +118,8 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 15,
-            "corr": 0.454,
-            "n": 25
+            "corr": 0.471,
+            "n": 24
           },
           "pairs": 90,
           "days": 90
@@ -128,15 +128,15 @@
       "state": {
         "U91": {
           "lag": 16,
-          "corr": 0.696,
+          "corr": 0.695,
           "n": 38,
           "soft": false,
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
             "lag": 16,
-            "corr": 0.417,
-            "n": 22
+            "corr": 0.335,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -150,7 +150,7 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 15,
-            "corr": 0.416,
+            "corr": 0.349,
             "n": 22
           },
           "pairs": 90,
@@ -165,7 +165,7 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 15,
-            "corr": 0.413,
+            "corr": 0.348,
             "n": 22
           },
           "pairs": 90,
@@ -173,14 +173,14 @@
         },
         "P98": {
           "lag": 16,
-          "corr": 0.698,
+          "corr": 0.697,
           "n": 38,
           "soft": false,
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
             "lag": 15,
-            "corr": 0.401,
+            "corr": 0.333,
             "n": 22
           },
           "pairs": 90,
@@ -194,8 +194,8 @@
           "source": "daily",
           "leadKey": "gasoil",
           "turns": {
-            "lag": 21,
-            "corr": 0.5,
+            "lag": 20,
+            "corr": 0.518,
             "n": 23
           },
           "pairs": 90,
@@ -210,8 +210,8 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 15,
-            "corr": 0.455,
-            "n": 25
+            "corr": 0.477,
+            "n": 24
           },
           "pairs": 90,
           "days": 90
@@ -225,11 +225,7 @@
           "soft": false,
           "source": "daily",
           "leadKey": "mogas95",
-          "turns": {
-            "lag": 17,
-            "corr": 0.241,
-            "n": 22
-          },
+          "turns": null,
           "pairs": 90,
           "days": 90
         },
@@ -241,8 +237,8 @@
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
-            "lag": 16,
-            "corr": 0.278,
+            "lag": 15,
+            "corr": 0.184,
             "n": 22
           },
           "pairs": 90,
@@ -257,8 +253,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 16,
-            "corr": 0.282,
-            "n": 22
+            "corr": 0.185,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -272,7 +268,7 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 15,
-            "corr": 0.249,
+            "corr": 0.169,
             "n": 22
           },
           "pairs": 90,
@@ -280,15 +276,15 @@
         },
         "DSL": {
           "lag": 5,
-          "corr": 0.441,
+          "corr": 0.442,
           "n": 47,
           "soft": false,
           "source": "daily",
           "leadKey": "gasoil",
           "turns": {
             "lag": 20,
-            "corr": 0.513,
-            "n": 24
+            "corr": 0.548,
+            "n": 23
           },
           "pairs": 90,
           "days": 90
@@ -301,8 +297,8 @@
           "source": "daily",
           "leadKey": "gasoil",
           "turns": {
-            "lag": 21,
-            "corr": 0.472,
+            "lag": 19,
+            "corr": 0.505,
             "n": 23
           },
           "pairs": 90,
@@ -314,30 +310,30 @@
       "metro": {
         "U91": {
           "lag": 17,
-          "corr": 0.723,
+          "corr": 0.722,
           "n": 37,
           "soft": false,
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
-            "lag": 15,
-            "corr": 0.444,
-            "n": 22
+            "lag": 13,
+            "corr": 0.373,
+            "n": 23
           },
           "pairs": 90,
           "days": 90
         },
         "E10": {
           "lag": 17,
-          "corr": 0.706,
+          "corr": 0.707,
           "n": 37,
           "soft": false,
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
-            "lag": 15,
-            "corr": 0.436,
-            "n": 22
+            "lag": 16,
+            "corr": 0.361,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -351,8 +347,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 14,
-            "corr": 0.452,
-            "n": 23
+            "corr": 0.38,
+            "n": 22
           },
           "pairs": 90,
           "days": 90
@@ -366,7 +362,7 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 15,
-            "corr": 0.45,
+            "corr": 0.371,
             "n": 22
           },
           "pairs": 90,
@@ -380,8 +376,8 @@
           "source": "daily",
           "leadKey": "gasoil",
           "turns": {
-            "lag": 17,
-            "corr": 0.553,
+            "lag": 16,
+            "corr": 0.527,
             "n": 24
           },
           "pairs": 90,
@@ -395,8 +391,8 @@
           "source": "daily",
           "leadKey": "gasoil",
           "turns": {
-            "lag": 17,
-            "corr": 0.564,
+            "lag": 16,
+            "corr": 0.554,
             "n": 24
           },
           "pairs": 90,
@@ -406,14 +402,14 @@
       "state": {
         "U91": {
           "lag": 17,
-          "corr": 0.753,
+          "corr": 0.754,
           "n": 37,
           "soft": false,
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
             "lag": 15,
-            "corr": 0.462,
+            "corr": 0.387,
             "n": 22
           },
           "pairs": 90,
@@ -428,8 +424,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 16,
-            "corr": 0.446,
-            "n": 22
+            "corr": 0.371,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -443,22 +439,22 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 16,
-            "corr": 0.451,
-            "n": 22
+            "corr": 0.38,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
         },
         "P98": {
           "lag": 17,
-          "corr": 0.749,
+          "corr": 0.75,
           "n": 37,
           "soft": false,
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
             "lag": 15,
-            "corr": 0.451,
+            "corr": 0.375,
             "n": 22
           },
           "pairs": 90,
@@ -473,8 +469,8 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 18,
-            "corr": 0.555,
-            "n": 24
+            "corr": 0.561,
+            "n": 23
           },
           "pairs": 90,
           "days": 90
@@ -487,9 +483,9 @@
           "source": "daily",
           "leadKey": "gasoil",
           "turns": {
-            "lag": 17,
-            "corr": 0.565,
-            "n": 24
+            "lag": 18,
+            "corr": 0.559,
+            "n": 23
           },
           "pairs": 90,
           "days": 90
@@ -505,8 +501,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 17,
-            "corr": 0.486,
-            "n": 22
+            "corr": 0.412,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -520,7 +516,7 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 15,
-            "corr": 0.471,
+            "corr": 0.39,
             "n": 22
           },
           "pairs": 90,
@@ -534,8 +530,8 @@
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
-            "lag": 16,
-            "corr": 0.479,
+            "lag": 15,
+            "corr": 0.407,
             "n": 22
           },
           "pairs": 90,
@@ -550,23 +546,23 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 16,
-            "corr": 0.47,
-            "n": 22
+            "corr": 0.394,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
         },
         "DSL": {
           "lag": 14,
-          "corr": 0.52,
+          "corr": 0.524,
           "n": 38,
           "soft": false,
           "source": "daily",
           "leadKey": "gasoil",
           "turns": {
             "lag": 19,
-            "corr": 0.623,
-            "n": 24
+            "corr": 0.651,
+            "n": 23
           },
           "pairs": 90,
           "days": 90
@@ -580,8 +576,8 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 18,
-            "corr": 0.633,
-            "n": 24
+            "corr": 0.651,
+            "n": 23
           },
           "pairs": 90,
           "days": 90
@@ -599,8 +595,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 16,
-            "corr": 0.363,
-            "n": 22
+            "corr": 0.277,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -614,22 +610,22 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 16,
-            "corr": 0.358,
-            "n": 22
+            "corr": 0.272,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
         },
         "P95": {
           "lag": 17,
-          "corr": 0.693,
+          "corr": 0.692,
           "n": 37,
           "soft": false,
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
             "lag": 15,
-            "corr": 0.344,
+            "corr": 0.264,
             "n": 22
           },
           "pairs": 90,
@@ -644,8 +640,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 16,
-            "corr": 0.351,
-            "n": 22
+            "corr": 0.266,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -658,23 +654,23 @@
           "source": "daily",
           "leadKey": "gasoil",
           "turns": {
-            "lag": 6,
-            "corr": 0.465,
-            "n": 29
+            "lag": 19,
+            "corr": 0.482,
+            "n": 23
           },
           "pairs": 90,
           "days": 90
         },
         "PDSL": {
           "lag": 5,
-          "corr": 0.617,
+          "corr": 0.619,
           "n": 47,
           "soft": false,
           "source": "daily",
           "leadKey": "gasoil",
           "turns": {
             "lag": 17,
-            "corr": 0.469,
+            "corr": 0.458,
             "n": 24
           },
           "pairs": 90,
@@ -689,11 +685,7 @@
           "soft": false,
           "source": "daily",
           "leadKey": "mogas95",
-          "turns": {
-            "lag": 17,
-            "corr": 0.246,
-            "n": 22
-          },
+          "turns": null,
           "pairs": 90,
           "days": 90
         },
@@ -706,8 +698,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 16,
-            "corr": 0.341,
-            "n": 22
+            "corr": 0.249,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -721,8 +713,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 16,
-            "corr": 0.297,
-            "n": 22
+            "corr": 0.201,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -736,8 +728,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 16,
-            "corr": 0.312,
-            "n": 22
+            "corr": 0.216,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -751,7 +743,7 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 21,
-            "corr": 0.463,
+            "corr": 0.483,
             "n": 23
           },
           "pairs": 90,
@@ -766,8 +758,8 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 16,
-            "corr": 0.442,
-            "n": 25
+            "corr": 0.45,
+            "n": 24
           },
           "pairs": 90,
           "days": 90
@@ -827,8 +819,8 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 18,
-            "corr": 0.421,
-            "n": 24
+            "corr": 0.451,
+            "n": 23
           },
           "pairs": 90,
           "days": 90
@@ -841,9 +833,9 @@
           "source": "daily",
           "leadKey": "gasoil",
           "turns": {
-            "lag": 21,
-            "corr": 0.443,
-            "n": 23
+            "lag": 17,
+            "corr": 0.47,
+            "n": 24
           },
           "pairs": 90,
           "days": 90
@@ -861,8 +853,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 17,
-            "corr": 0.418,
-            "n": 22
+            "corr": 0.359,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -876,8 +868,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 17,
-            "corr": 0.406,
-            "n": 22
+            "corr": 0.345,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -890,9 +882,9 @@
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
-            "lag": 10,
-            "corr": 0.4,
-            "n": 25
+            "lag": 16,
+            "corr": 0.337,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -906,8 +898,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 16,
-            "corr": 0.401,
-            "n": 22
+            "corr": 0.339,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -921,23 +913,23 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 19,
-            "corr": 0.678,
-            "n": 24
+            "corr": 0.71,
+            "n": 23
           },
           "pairs": 90,
           "days": 90
         },
         "PDSL": {
           "lag": 18,
-          "corr": 0.672,
-          "n": 24,
+          "corr": 0.681,
+          "n": 23,
           "soft": false,
           "source": "turns",
           "leadKey": "gasoil",
           "turns": {
             "lag": 18,
-            "corr": 0.672,
-            "n": 24
+            "corr": 0.681,
+            "n": 23
           },
           "pairs": 90,
           "days": 90
@@ -953,8 +945,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 18,
-            "corr": 0.398,
-            "n": 22
+            "corr": 0.317,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -968,8 +960,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 18,
-            "corr": 0.428,
-            "n": 22
+            "corr": 0.354,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -983,8 +975,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 17,
-            "corr": 0.403,
-            "n": 22
+            "corr": 0.344,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -998,8 +990,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 18,
-            "corr": 0.398,
-            "n": 22
+            "corr": 0.336,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -1012,8 +1004,8 @@
           "source": "daily",
           "leadKey": "gasoil",
           "turns": {
-            "lag": 21,
-            "corr": 0.554,
+            "lag": 19,
+            "corr": 0.566,
             "n": 23
           },
           "pairs": 90,
@@ -1021,15 +1013,15 @@
         },
         "PDSL": {
           "lag": 18,
-          "corr": 0.705,
-          "n": 24,
+          "corr": 0.732,
+          "n": 23,
           "soft": false,
           "source": "turns",
           "leadKey": "gasoil",
           "turns": {
             "lag": 18,
-            "corr": 0.705,
-            "n": 24
+            "corr": 0.732,
+            "n": 23
           },
           "pairs": 90,
           "days": 90
@@ -1043,11 +1035,7 @@
           "soft": false,
           "source": "daily",
           "leadKey": "mogas95",
-          "turns": {
-            "lag": 20,
-            "corr": 0.155,
-            "n": 21
-          },
+          "turns": null,
           "pairs": 90,
           "days": 90
         },
@@ -1071,8 +1059,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 20,
-            "corr": 0.26,
-            "n": 21
+            "corr": 0.155,
+            "n": 20
           },
           "pairs": 90,
           "days": 90
@@ -1084,11 +1072,7 @@
           "soft": false,
           "source": "daily",
           "leadKey": "mogas95",
-          "turns": {
-            "lag": 20,
-            "corr": 0.155,
-            "n": 21
-          },
+          "turns": null,
           "pairs": 90,
           "days": 90
         },
@@ -1100,8 +1084,8 @@
           "source": "daily",
           "leadKey": "gasoil",
           "turns": {
-            "lag": 21,
-            "corr": 0.548,
+            "lag": 20,
+            "corr": 0.582,
             "n": 23
           },
           "pairs": 90,
@@ -1116,8 +1100,8 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 19,
-            "corr": 0.607,
-            "n": 24
+            "corr": 0.649,
+            "n": 23
           },
           "pairs": 90,
           "days": 90
@@ -1134,8 +1118,8 @@
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
-            "lag": 12,
-            "corr": 0.424,
+            "lag": 11,
+            "corr": 0.404,
             "n": 24
           },
           "pairs": 90,
@@ -1149,8 +1133,8 @@
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
-            "lag": 12,
-            "corr": 0.437,
+            "lag": 11,
+            "corr": 0.418,
             "n": 24
           },
           "pairs": 90,
@@ -1164,8 +1148,8 @@
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
-            "lag": 12,
-            "corr": 0.424,
+            "lag": 11,
+            "corr": 0.397,
             "n": 24
           },
           "pairs": 90,
@@ -1180,8 +1164,8 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 15,
-            "corr": 0.581,
-            "n": 25
+            "corr": 0.59,
+            "n": 24
           },
           "pairs": 90,
           "days": 90
@@ -1195,8 +1179,8 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 15,
-            "corr": 0.572,
-            "n": 25
+            "corr": 0.579,
+            "n": 24
           },
           "pairs": 90,
           "days": 90
@@ -1212,8 +1196,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 16,
-            "corr": 0.385,
-            "n": 22
+            "corr": 0.299,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -1226,9 +1210,9 @@
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
-            "lag": 15,
-            "corr": 0.387,
-            "n": 22
+            "lag": 19,
+            "corr": 0.362,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -1241,9 +1225,9 @@
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
-            "lag": 15,
-            "corr": 0.359,
-            "n": 22
+            "lag": 20,
+            "corr": 0.338,
+            "n": 20
           },
           "pairs": 90,
           "days": 90
@@ -1257,7 +1241,7 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 13,
-            "corr": 0.533,
+            "corr": 0.539,
             "n": 26
           },
           "pairs": 90,
@@ -1272,8 +1256,8 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 15,
-            "corr": 0.551,
-            "n": 25
+            "corr": 0.57,
+            "n": 24
           },
           "pairs": 90,
           "days": 90
@@ -1287,11 +1271,7 @@
           "soft": false,
           "source": "daily",
           "leadKey": "mogas95",
-          "turns": {
-            "lag": 19,
-            "corr": 0.168,
-            "n": 21
-          },
+          "turns": null,
           "pairs": 90,
           "days": 90
         },
@@ -1304,8 +1284,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 16,
-            "corr": 0.36,
-            "n": 22
+            "corr": 0.268,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -1317,11 +1297,7 @@
           "soft": false,
           "source": "daily",
           "leadKey": "mogas95",
-          "turns": {
-            "lag": 16,
-            "corr": 0.251,
-            "n": 22
-          },
+          "turns": null,
           "pairs": 90,
           "days": 90
         },
@@ -1334,8 +1310,8 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 15,
-            "corr": 0.568,
-            "n": 25
+            "corr": 0.601,
+            "n": 24
           },
           "pairs": 90,
           "days": 90
@@ -1348,9 +1324,9 @@
           "source": "daily",
           "leadKey": "gasoil",
           "turns": {
-            "lag": 14,
-            "corr": 0.534,
-            "n": 25
+            "lag": 15,
+            "corr": 0.54,
+            "n": 24
           },
           "pairs": 90,
           "days": 90
@@ -1367,9 +1343,9 @@
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
-            "lag": 15,
-            "corr": 0.364,
-            "n": 22
+            "lag": 19,
+            "corr": 0.383,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -1383,7 +1359,7 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 19,
-            "corr": 0.367,
+            "corr": 0.41,
             "n": 21
           },
           "pairs": 90,
@@ -1397,9 +1373,9 @@
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
-            "lag": 15,
-            "corr": 0.377,
-            "n": 22
+            "lag": 19,
+            "corr": 0.384,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -1412,9 +1388,9 @@
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
-            "lag": 15,
-            "corr": 0.357,
-            "n": 22
+            "lag": 19,
+            "corr": 0.393,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -1428,7 +1404,7 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 17,
-            "corr": 0.615,
+            "corr": 0.605,
             "n": 24
           },
           "pairs": 90,
@@ -1443,7 +1419,7 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 17,
-            "corr": 0.572,
+            "corr": 0.568,
             "n": 24
           },
           "pairs": 90,
@@ -1460,8 +1436,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 17,
-            "corr": 0.471,
-            "n": 22
+            "corr": 0.41,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -1475,8 +1451,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 20,
-            "corr": 0.393,
-            "n": 21
+            "corr": 0.422,
+            "n": 20
           },
           "pairs": 90,
           "days": 90
@@ -1489,9 +1465,9 @@
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
-            "lag": 16,
-            "corr": 0.442,
-            "n": 22
+            "lag": 19,
+            "corr": 0.379,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -1504,9 +1480,9 @@
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
-            "lag": 17,
-            "corr": 0.442,
-            "n": 22
+            "lag": 20,
+            "corr": 0.405,
+            "n": 20
           },
           "pairs": 90,
           "days": 90
@@ -1520,15 +1496,15 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 18,
-            "corr": 0.621,
-            "n": 24
+            "corr": 0.624,
+            "n": 23
           },
           "pairs": 90,
           "days": 90
         },
         "PDSL": {
           "lag": 12,
-          "corr": 0.434,
+          "corr": 0.433,
           "n": 40,
           "soft": false,
           "source": "daily",
@@ -1536,7 +1512,7 @@
           "turns": {
             "lag": 18,
             "corr": 0.599,
-            "n": 24
+            "n": 23
           },
           "pairs": 90,
           "days": 90
@@ -1544,31 +1520,31 @@
       },
       "regional": {
         "U91": {
-          "lag": 19,
+          "lag": 20,
           "corr": 0.693,
           "n": 34,
           "soft": false,
-          "source": "merged",
+          "source": "daily",
           "leadKey": "mogas95",
           "turns": {
             "lag": 18,
-            "corr": 0.5,
-            "n": 22
+            "corr": 0.436,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
         },
         "E10": {
           "lag": 16,
-          "corr": 0.739,
+          "corr": 0.74,
           "n": 38,
           "soft": false,
           "source": "daily",
           "leadKey": "mogas95",
           "turns": {
             "lag": 20,
-            "corr": 0.537,
-            "n": 21
+            "corr": 0.532,
+            "n": 20
           },
           "pairs": 90,
           "days": 90
@@ -1582,23 +1558,23 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 19,
-            "corr": 0.498,
+            "corr": 0.438,
             "n": 21
           },
           "pairs": 90,
           "days": 90
         },
         "P98": {
-          "lag": 19,
+          "lag": 18,
           "corr": 0.731,
           "n": 36,
           "soft": false,
-          "source": "merged",
+          "source": "daily",
           "leadKey": "mogas95",
           "turns": {
-            "lag": 20,
-            "corr": 0.502,
-            "n": 21
+            "lag": 21,
+            "corr": 0.446,
+            "n": 20
           },
           "pairs": 90,
           "days": 90
@@ -1612,8 +1588,8 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 18,
-            "corr": 0.634,
-            "n": 24
+            "corr": 0.638,
+            "n": 23
           },
           "pairs": 90,
           "days": 90
@@ -1626,9 +1602,9 @@
           "source": "daily",
           "leadKey": "gasoil",
           "turns": {
-            "lag": 17,
-            "corr": 0.596,
-            "n": 24
+            "lag": 18,
+            "corr": 0.593,
+            "n": 23
           },
           "pairs": 90,
           "days": 90
@@ -1668,8 +1644,8 @@
           "leadKey": "mogas95",
           "turns": {
             "lag": 17,
-            "corr": 0.317,
-            "n": 22
+            "corr": 0.225,
+            "n": 21
           },
           "pairs": 90,
           "days": 90
@@ -1682,8 +1658,8 @@
           "source": "daily",
           "leadKey": "gasoil",
           "turns": {
-            "lag": 21,
-            "corr": 0.419,
+            "lag": 20,
+            "corr": 0.432,
             "n": 23
           },
           "pairs": 90,
@@ -1698,7 +1674,7 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 21,
-            "corr": 0.477,
+            "corr": 0.523,
             "n": 23
           },
           "pairs": 90,
@@ -1735,11 +1711,7 @@
           "soft": false,
           "source": "daily",
           "leadKey": "mogas95",
-          "turns": {
-            "lag": 17,
-            "corr": 0.251,
-            "n": 22
-          },
+          "turns": null,
           "pairs": 90,
           "days": 90
         },
@@ -1752,7 +1724,7 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 21,
-            "corr": 0.305,
+            "corr": 0.328,
             "n": 23
           },
           "pairs": 90,
@@ -1767,7 +1739,7 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 21,
-            "corr": 0.486,
+            "corr": 0.526,
             "n": 23
           },
           "pairs": 90,
@@ -1788,7 +1760,7 @@
         },
         "P95": {
           "lag": 21,
-          "corr": 0.652,
+          "corr": 0.647,
           "n": 33,
           "soft": false,
           "source": "daily",
@@ -1804,11 +1776,7 @@
           "soft": false,
           "source": "daily",
           "leadKey": "mogas95",
-          "turns": {
-            "lag": 21,
-            "corr": 0.171,
-            "n": 20
-          },
+          "turns": null,
           "pairs": 90,
           "days": 90
         },
@@ -1821,7 +1789,7 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 21,
-            "corr": 0.348,
+            "corr": 0.376,
             "n": 23
           },
           "pairs": 90,
@@ -1884,8 +1852,8 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 6,
-            "corr": 0.669,
-            "n": 29
+            "corr": 0.675,
+            "n": 28
           },
           "pairs": 90,
           "days": 90
@@ -1895,12 +1863,12 @@
           "corr": 0.788,
           "n": 47,
           "soft": false,
-          "source": "daily",
+          "source": "merged",
           "leadKey": "gasoil",
           "turns": {
             "lag": 5,
-            "corr": 0.489,
-            "n": 29
+            "corr": 0.512,
+            "n": 28
           },
           "pairs": 90,
           "days": 90
@@ -1960,8 +1928,8 @@
           "leadKey": "gasoil",
           "turns": {
             "lag": 6,
-            "corr": 0.669,
-            "n": 29
+            "corr": 0.675,
+            "n": 28
           },
           "pairs": 90,
           "days": 90
@@ -1971,12 +1939,12 @@
           "corr": 0.788,
           "n": 47,
           "soft": false,
-          "source": "daily",
+          "source": "merged",
           "leadKey": "gasoil",
           "turns": {
             "lag": 5,
-            "corr": 0.489,
-            "n": 29
+            "corr": 0.512,
+            "n": 28
           },
           "pairs": 90,
           "days": 90
@@ -1984,7 +1952,7 @@
       }
     }
   },
-  "generated": "2026-12-18T00:50:33.846Z",
+  "generated": "2026-12-19T00:44:34.129Z",
   "stats": {
     "hitCount": 131,
     "missCount": 13
