@@ -1,6 +1,6 @@
 {
   "source": "AIP weekly (Argus) curated; ACCC fills gaps",
-  "updated": "2026-12-19",
+  "updated": "2026-12-22",
   "lagDays": {
     "default": 10,
     "min": 7,
@@ -461,12 +461,20 @@
       "tgp": 186.2,
       "gasoil": 122.1,
       "gasoilSource": "aip"
+    },
+    {
+      "weekEnding": "2026-12-18",
+      "mogas95": 94.3,
+      "source": "aip",
+      "tgp": 187.8,
+      "gasoil": 117.9,
+      "gasoilSource": "aip"
     }
   ],
   "lastFetch": {
-    "at": "2026-12-19T00:44:33.726Z",
-    "pdfCandidates": 24,
-    "pdfsParsed": 0,
-    "parsedRows": 0
+    "at": "2026-12-22T02:06:11.711Z",
+    "pdfCandidates": 61,
+    "pdfsParsed": 61,
+    "parsedRows": 122
   }
 }

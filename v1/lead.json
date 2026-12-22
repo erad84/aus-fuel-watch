@@ -1,6 +1,6 @@
 {
   "source": "NYMEX Singapore Mogas 95 / Gasoil (Platts) delayed settles; history reshaped from AIP weekly + Brent; FX Yahoo AUDUSD",
-  "updated": "2026-12-19",
+  "updated": "2026-12-22",
   "symbols": {
     "mogas95": "NYMEX:AV01!",
     "gasoil": "NYMEX:SGB1!"
@@ -13,8 +13,8 @@
       "NSW": 15,
       "VIC": 17,
       "QLD": 17,
-      "WA": 17,
-      "SA": 15,
+      "WA": 16,
+      "SA": 16,
       "TAS": 17,
       "NT": 21,
       "ACT": 20
@@ -3901,20 +3901,20 @@
     {
       "date": "2026-12-13",
       "mogas95": 95,
-      "mogas95Source": "brent_extend",
+      "mogas95Source": "brent_reshape",
       "mogas95Usd": 98.064,
       "gasoil": 122.1,
-      "gasoilSource": "brent_extend",
+      "gasoilSource": "brent_reshape",
       "gasoilUsd": 126.038,
       "fxAudUsd": 0.64927
     },
     {
       "date": "2026-12-14",
       "mogas95": 95,
-      "mogas95Source": "brent_extend",
+      "mogas95Source": "brent_reshape",
       "mogas95Usd": 98.527,
       "gasoil": 122.1,
-      "gasoilSource": "brent_extend",
+      "gasoilSource": "brent_reshape",
       "gasoilUsd": 126.633,
       "fxAudUsd": 0.652333
     },
@@ -3966,17 +3966,47 @@
       "gasoil": 124,
       "gasoilSource": "cme",
       "gasoilUsd": 127.39,
-      "fxAudUsd": 0.646245
+      "fxAudUsd": 0.6446
+    },
+    {
+      "date": "2026-12-20",
+      "mogas95": 94.3,
+      "mogas95Source": "brent_extend",
+      "mogas95Usd": 96.641,
+      "gasoil": 117.9,
+      "gasoilSource": "brent_extend",
+      "gasoilUsd": 120.827,
+      "fxAudUsd": 0.6446
+    },
+    {
+      "date": "2026-12-21",
+      "mogas95": 94.3,
+      "mogas95Source": "brent_extend",
+      "mogas95Usd": 96.92,
+      "gasoil": 117.9,
+      "gasoilSource": "brent_extend",
+      "gasoilUsd": 121.176,
+      "fxAudUsd": 0.64646
+    },
+    {
+      "date": "2026-12-22",
+      "mogas95": 114.8,
+      "mogas95Source": "cme",
+      "mogas95Usd": 118.469,
+      "gasoil": 122.2,
+      "gasoilSource": "cme",
+      "gasoilUsd": 126.075,
+      "fxAudUsd": 0.648929
     }
   ],
   "lastFetch": {
-    "at": "2026-12-19T00:44:33.963Z",
-    "liveIso": "2026-12-19",
+    "at": "2026-12-22T02:06:12.084Z",
+    "liveIso": "2026-12-22",
     "mogas95Usd": 118.469,
-    "gasoilUsd": 127.39,
-    "dayCount": 422,
-    "mogasCmeDays": 66,
-    "gasoilCmeDays": 66
+    "gasoilUsd": 126.075,
+    "dayCount": 425,
+    "mogasCmeDays": 67,
+    "gasoilCmeDays": 67
   },
-  "lagCalibUpdated": "2026-12-19T00:44:34.129Z"
+  "lagCalibUpdated": "2026-12-22T02:06:12.300Z"
 }
