@@ -1,6 +1,6 @@
 {
   "source": "NYMEX Singapore Mogas 95 / Gasoil (Platts) delayed settles; history reshaped from AIP weekly + Brent; FX Yahoo AUDUSD",
-  "updated": "2026-12-26",
+  "updated": "2026-12-29",
   "symbols": {
     "mogas95": "NYMEX:AV01!",
     "gasoil": "NYMEX:SGB1!"
@@ -10,14 +10,14 @@
     "min": 5,
     "max": 21,
     "byState": {
-      "NSW": 15,
-      "VIC": 18,
-      "QLD": 18,
-      "WA": 15,
-      "SA": 16,
-      "TAS": 18,
+      "NSW": 19,
+      "VIC": 17,
+      "QLD": 21,
+      "WA": 18,
+      "SA": 17,
+      "TAS": 20,
       "NT": 21,
-      "ACT": 20
+      "ACT": 21
     }
   },
   "days": [
@@ -4036,17 +4036,47 @@
       "gasoil": 121.6,
       "gasoilSource": "cme",
       "gasoilUsd": 126.141,
-      "fxAudUsd": 0.652571
+      "fxAudUsd": 0.650313
+    },
+    {
+      "date": "2026-12-27",
+      "mogas95": 95.1,
+      "mogas95Source": "brent_extend",
+      "mogas95Usd": 98.325,
+      "gasoil": 118.9,
+      "gasoilSource": "brent_extend",
+      "gasoilUsd": 122.932,
+      "fxAudUsd": 0.650313
+    },
+    {
+      "date": "2026-12-28",
+      "mogas95": 94.4,
+      "mogas95Source": "brent_extend",
+      "mogas95Usd": 97.703,
+      "gasoil": 118.1,
+      "gasoilSource": "brent_extend",
+      "gasoilUsd": 122.232,
+      "fxAudUsd": 0.650991
+    },
+    {
+      "date": "2026-12-29",
+      "mogas95": 114.4,
+      "mogas95Source": "cme",
+      "mogas95Usd": 118.469,
+      "gasoil": 121,
+      "gasoilSource": "cme",
+      "gasoilUsd": 125.368,
+      "fxAudUsd": 0.651423
     }
   ],
   "lastFetch": {
-    "at": "2026-12-26T01:26:10.393Z",
-    "liveIso": "2026-12-26",
+    "at": "2026-12-29T02:51:25.223Z",
+    "liveIso": "2026-12-29",
     "mogas95Usd": 118.469,
-    "gasoilUsd": 126.141,
-    "dayCount": 429,
-    "mogasCmeDays": 71,
-    "gasoilCmeDays": 71
+    "gasoilUsd": 125.368,
+    "dayCount": 432,
+    "mogasCmeDays": 72,
+    "gasoilCmeDays": 72
   },
-  "lagCalibUpdated": "2026-12-26T01:26:10.635Z"
+  "lagCalibUpdated": "2026-12-29T02:51:25.414Z"
 }
