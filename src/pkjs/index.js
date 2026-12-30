@@ -12,6 +12,10 @@ var PREFS_KEY = 'afw.userPrefs';
 var AREA_KEY = 'afw.areaCenter';
 var LAST_GOOD = 'afw.lastGoodPayload';
 var MAX_AGE_MS = 3 * 60 * 60 * 1000;
+var LOWS_KEY = 'afw.derivedLows';
+var LOWS_KEEP_DAYS = 100;
+/* Extra station boards fetched per refresh for days the bundled table lacks. */
+var MAX_LOW_FETCHES = 7;
 
 /* Viewer defaults — do not load localStorage tune overrides */
 var DIAL_MODEL = 'arcpath';
@@ -502,7 +506,7 @@ function seriesMinMaxTenths(stateFile, scope, fuel) {
     if (typeof mn2 === 'number' && isFinite(mn2)) low = low == null ? mn2 : Math.min(low, mn2);
     if (typeof mx2 === 'number' && isFinite(mx2)) high = high == null ? mx2 : Math.max(high, mx2);
   }
-  /* Every recorded low was implausible: anchor the bar on the lowest mean. */
+  /* No usable recorded or derived low: anchor the bar on the lowest mean. */
   if (screened && low == null) {
     var avgs = (series.avg || []).slice(start).filter(function (v) {
       return typeof v === 'number' && isFinite(v);
@@ -908,6 +912,55 @@ function buildMainPayload(prefs, stateFile, outlook, stationOverride) {
   };
 }
 
+function loadSavedLows() {
+  var saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(LOWS_KEY) || '{}') || {};
+  } catch (e) {}
+  Object.keys(saved).forEach(function (k) {
+    var parts = k.split('|');
+    plausibility.rememberLows(parts[0], parts[1], saved[k]);
+  });
+  return saved;
+}
+
+/**
+ * Derive replacement lows for days outside the bundled table. Today's board is
+ * already loaded; a few older ones are fetched once and their lows kept.
+ */
+function fillMissingLows(prefs, state, stateFile, pack) {
+  if (!plausibility.screens(state) || !pack.catalog) return Promise.resolve();
+  var saved = loadSavedLows();
+  var latest = latestDayIso(stateFile);
+  var days = plausibility.missingLowDays(stateFile, prefs.defaultScope || 'metro', primaryFuel(prefs));
+  var older = [];
+  days.forEach(function (iso) {
+    if (iso === latest) {
+      if (pack.day) plausibility.rememberLows(state, iso, plausibility.boardLows(state, pack.priceMap, pack.catalog));
+    } else if (older.length < MAX_LOW_FETCHES) {
+      older.push(iso);
+    }
+  });
+  if (!older.length) return Promise.resolve();
+  return mapPool(older, 4, function (iso) {
+    return fetchJson(DATA_BASE + '/v1/stations/' + state + '/days/' + iso + '.json')
+      .then(function (day) {
+        var lows = plausibility.boardLows(state, rawDayPriceMap(day), pack.catalog);
+        plausibility.rememberLows(state, iso, lows);
+        saved[state + '|' + iso] = lows;
+      })
+      .catch(function () {});
+  }).then(function () {
+    var cutoff = addDaysIso(latest, -LOWS_KEEP_DAYS);
+    Object.keys(saved).forEach(function (k) {
+      if (cutoff && k.split('|')[1] < cutoff) delete saved[k];
+    });
+    try {
+      localStorage.setItem(LOWS_KEY, JSON.stringify(saved));
+    } catch (e) {}
+  });
+}
+
 function pushMain(force) {
   var prefs = loadPrefs();
   var state = prefs.homeState || 'NSW';
@@ -920,10 +973,17 @@ function pushMain(force) {
     .then(function (pair) {
       var stateFile = pair[0];
       var outlook = pair[1];
+      if (plausibility.screens(state)) loadSavedLows();
       return loadCatalogAndLatestDay(state, stateFile)
         .then(function (pack) {
-          var station = resolveWinningStation(prefs, pack.catalog, pack.priceMap);
-          return buildMainPayload(prefs, stateFile, outlook, station);
+          return fillMissingLows(prefs, state, stateFile, pack)
+            .catch(function (err) {
+              console.warn('fillMissingLows', err);
+            })
+            .then(function () {
+              var station = resolveWinningStation(prefs, pack.catalog, pack.priceMap);
+              return buildMainPayload(prefs, stateFile, outlook, station);
+            });
         })
         .catch(function () {
           return buildMainPayload(prefs, stateFile, outlook, null);
@@ -1370,6 +1430,7 @@ if (typeof module !== 'undefined') {
     scopeTitle: scopeTitle,
     dayPriceMap: dayPriceMap,
     buildMainPayload: buildMainPayload,
+    fillMissingLows: fillMissingLows,
     latestDayIso: latestDayIso,
     latestSeriesDayIso: latestSeriesDayIso,
     snapshotBoardFresh: snapshotBoardFresh,

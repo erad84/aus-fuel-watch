@@ -685,7 +685,7 @@ function preferredScope(file, fuel) {
   return file.defaultScope || file.granularity || 'metro';
 }
 
-function mergeArchiveIntoSeries(archiveByFuel, fuel, dayMap, state) {
+function mergeArchiveIntoSeries(archiveByFuel, fuel, dayMap, state, scope) {
   const arch = archiveByFuel[fuel];
   if (!arch) return;
   for (const [date, row] of Object.entries(arch)) {
@@ -697,7 +697,7 @@ function mergeArchiveIntoSeries(archiveByFuel, fuel, dayMap, state) {
         mode: row.mode != null ? row.mode / 10 : null,
         med: row.med != null ? row.med / 10 : null,
         min: Plausibility.screens(state)
-          ? tenthsOrNull(Plausibility.rowValue(state, fuel, row, 'min'))
+          ? tenthsOrNull(Plausibility.rowValue(state, fuel, row, 'min', date, scope))
           : row.min / 10,
         max: Plausibility.screens(state)
           ? tenthsOrNull(Plausibility.rowValue(state, fuel, row, 'max'))
@@ -728,13 +728,39 @@ async function loadArchivesForState(state) {
   return byFuel;
 }
 
+/** Derive replacement lows for days the bundled table lacks. */
+async function fillMissingLows(file, archiveByFuel, fuel, scope) {
+  const state = file.state;
+  if (!Plausibility.screens(state)) return;
+  const days = Plausibility.missingLowDays(file, scope, fuel);
+  for (const [iso, row] of Object.entries(archiveByFuel[fuel] || {})) {
+    if (file.start && iso >= file.start) continue;
+    if (row?.min != null && Plausibility.rowValue(state, fuel, row, 'min', iso, file.defaultScope) == null) {
+      days.push(iso);
+    }
+  }
+  if (!days.length) return;
+  const catalog = await loadPublishedCatalog(state);
+  if (!catalog) return;
+  for (let i = 0; i < days.length; i += 8) {
+    await Promise.all(
+      days.slice(i, i + 8).map(async (iso) => {
+        const day = await loadPublishedDay(state, iso);
+        if (day) {
+          Plausibility.rememberLows(state, iso, Plausibility.boardLows(state, Plausibility.dayMap(day), catalog));
+        }
+      })
+    );
+  }
+}
+
 function buildMergedSeries(file, archiveByFuel, fuel, scope) {
   const dayMap = {};
   const sc = scope || file.defaultScope || file.granularity || 'metro';
   // Monthly archives are a single series (often the import/primary granularity —
   // e.g. FuelCheck NSW is statewide). Always fill date gaps so 120/180d metro
   // charts can extend past the live window; live scope rows still win on overlap.
-  mergeArchiveIntoSeries(archiveByFuel, fuel, dayMap, file.state);
+  mergeArchiveIntoSeries(archiveByFuel, fuel, dayMap, file.state, file.defaultScope);
   for (const p of expandFileSeries(file, fuel, sc)) dayMap[p.date] = p;
   return Object.values(dayMap).sort((a, b) => (a.date < b.date ? -1 : 1));
 }
@@ -4830,6 +4856,7 @@ async function refreshCharts() {
   const scope = selectedScope();
 
   const archive = await loadArchivesForState(state);
+  await fillMissingLows(file, archive, fuel, scope);
   const fullSeries = buildMergedSeries(file, archive, fuel, scope);
   const series = sliceSeriesByPeriod(fullSeries, periodDays);
   const stats = seriesStats(series);
@@ -5644,12 +5671,7 @@ function renderSelectedStationDetail(st) {
   }
 
   const price = priceMap[fuel] ?? stationFuelPrice(st, fuel);
-  let latest = chartCycleCtx.series?.[chartCycleCtx.series.length - 1];
-  const chartState = document.getElementById('stateSelect')?.value;
-  if (latest && Plausibility.screens(chartState) && (latest.min == null || latest.max == null)) {
-    const board = publishedScopeFuelBand(fuel, chartState, scope);
-    if (board) latest = { ...latest, min: latest.min ?? board.low, max: latest.max ?? board.high };
-  }
+  const latest = chartCycleCtx.series?.[chartCycleCtx.series.length - 1];
   const band = stationVsLatestBand(price, latest);
   if (band && price != null) {
     if (band.side === 'below') {

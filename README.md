@@ -65,8 +65,18 @@ and the gates above decide. Earlier days are never rewritten.
 
 Days recorded before that screening keep their original values. The watch companion and
 the viewer apply the same limits when reading them (`src/pkjs/plausibility.js` and
-`viewer/plausibility.js`, which must stay identical). An implausible daily minimum or
-maximum is ignored, and implausible station prices are left out.
+`viewer/plausibility.js`, which must stay identical). An implausible daily minimum is
+replaced by the lowest plausible price on that day's station board, and skipped only when
+no board exists. Implausible station prices and daily maximums are left out.
+
+Replacement lows for completed days are bundled in that file, so the watch needs no extra
+downloads for them. Days recorded after the table was built are derived from their boards
+at read time (the watch fetches at most 7 extra boards per refresh). To refresh the table
+from a checkout of the `data` branch:
+
+```bash
+DOCS_DIR=./docs node data/seed/derive-lows.js
+```
 
 ## The fuel price cycle, and what state-wide data can actually tell us
 

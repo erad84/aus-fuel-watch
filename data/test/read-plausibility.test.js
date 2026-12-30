@@ -55,6 +55,24 @@ test('archived rows fall back to the average', () => {
   assert.strictEqual(reader.rowValue('SA', 'P95', { avg: 2221, med: null, min: 2000, n: 300 }, 'min'), 2000);
 });
 
+test('implausible lows are replaced from the table or a loaded board', () => {
+  const s = { avg: [1950, 1950], med: [1950, 1950], min: [225, 225], max: [9000, 2200], n: [300, 300] };
+  const file = { state: 'SA', start: '2026-12-24', scopes: { metro: { U91: s } } };
+  assert.strictEqual(reader.seriesValue(file, s, 'U91', 'min', 0), 1499);
+  assert.strictEqual(reader.seriesValue(file, s, 'U91', 'max', 0), null);
+  assert.strictEqual(reader.rowValue('SA', 'P95', { avg: 2221, med: 2239, min: 229, n: 262 }, 'min', '2026-09-08', 'metro'), 2105);
+  assert.strictEqual(reader.rowValue('SA', 'U91', { avg: 1950, min: 225, n: 300 }, 'min', '2026-12-24', 'metro'), 1499);
+
+  const later = { ...file, start: '2031-01-01' };
+  assert.deepStrictEqual(reader.missingLowDays(later, 'metro', 'U91'), ['2031-01-02', '2031-01-01']);
+  const catalog = { stations: { a: { lat: -34.9, lng: 138.6 }, b: { lat: -34.9, lng: 138.6 }, c: { lat: -32.5, lng: 137.8 } } };
+  const lows = reader.boardLows('SA', { a: { U91: 225 }, b: { U91: 1800 }, c: { U91: 1700 } }, catalog);
+  assert.deepStrictEqual(lows, { metro: { U91: 1800 }, regional: { U91: 1700 }, state: { U91: 1700 } });
+  reader.rememberLows('SA', '2031-01-02', lows);
+  assert.strictEqual(reader.seriesValue(later, s, 'U91', 'min', 1), 1800);
+  assert.strictEqual(reader.seriesValue(later, s, 'U91', 'min', 0), null);
+});
+
 test('day files keep their shape', () => {
   const day = { v: 1, state: 'SA', date: '2026-12-05', s: [['a', { U91: 225 }], ['b', { U91: 2000, DSL: 285 }]] };
   assert.deepStrictEqual(reader.screenDayFile('SA', day), { ...day, s: [['b', { U91: 2000 }]] });
