@@ -13,6 +13,8 @@ data/                     price history pipeline (plain Node, zero dependencies)
   lib/cyclefit.js         cycle detection and parameter fitting
   lib/history.js          rolling window, monthly archive, published file format
   lib/sources/            source adapters + API probe notes
+  lib/plausibility.js     per-station price screening
+  lib/suburbs.js          fallback suburb lookup for stations
   seed/bootstrap-published.js reset empty v1 files (live-only restart)
   collect.js              daily entry point for CI
 docs/                     published data (lives on the `data` branch, gitignored on main)
@@ -54,6 +56,12 @@ These gates are not hypothetical. Petrolmate's Tasmanian feed is currently degra
 at 277.2 c/L across 18 stations where the real figure is about 210 c/L across roughly 220 stations,
 and reporting premium 95 above premium 98. On the first run all five TAS readings were correctly
 rejected. See `data/lib/sources/petrolmate.md`.
+
+South Australian station prices are also screened one by one, because a single mistyped
+price passes the average gates but becomes the published minimum. A price outside the
+same range, or below 65% of the statewide median for that fuel, is left out of today's
+aggregates and station board. If more than 10% of a fuel's prices fail, none are dropped
+and the gates above decide. Earlier days are never rewritten.
 
 ## The fuel price cycle, and what state-wide data can actually tell us
 
@@ -120,6 +128,7 @@ Prices in `snapshot` are tenths of a cent (same as series).
 (NSW FuelCheck, SAFPIS, Fuel Prices Queensland, WA FuelWatch, NT MyFuel, VIC Servo Saver),
 with Petrolmate `/api/summary` as a state-wide fallback when a station adapter is unavailable.
 Attribution for each source appears in the published data files and in app settings.
+Each state file's `source` names the feed that supplied its latest readings.
 
 ## Credentials
 
@@ -152,6 +161,9 @@ node --env-file=.env data/collect.js --dry-run
 
 # Check one source's coverage and aggregates against the live API
 node --env-file=.env data/seed/verify-source.js fuelcheck
+
+# Run the pipeline tests
+node --test data/test/sa-collect.test.js
 ```
 
 ## One-time repository setup

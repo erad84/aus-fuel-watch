@@ -34,6 +34,7 @@ Queensland uses the same `countryId=21` on a different host (`fuelpricesqld.com.
 | Endpoint | Cache cadence (API guidance) |
 | --- | --- |
 | `GET /Subscriber/GetCountryBrands?countryId=21` | daily |
+| `GET /Subscriber/GetCountryGeographicRegions?countryId=21` | daily |
 | `GET /Subscriber/GetFullSiteDetails?countryId=21&geoRegionLevel=3&geoRegionId=4` | daily |
 | `GET /Price/GetSitesPrices?countryId=21&geoRegionLevel=3&geoRegionId=4` | ≤ once per minute |
 
@@ -42,7 +43,7 @@ Queensland uses the same `countryId=21` on a different host (`fuelpricesqld.com.
 - `S` site id
 - `N` name, `A` address, `P` postcode
 - `B` brand id, `Lat` / `Lng`
-- `G1` suburb region, `G2` city region (names need `GetCountryGeographicRegions`)
+- `G1` suburb region, `G2` city region
 
 `GetSitesPrices` returns `SitePrices[]` with:
 
@@ -50,18 +51,35 @@ Queensland uses the same `countryId=21` on a different host (`fuelpricesqld.com.
 
 `Price` of **9999** means unavailable at that site.
 
+## Suburbs
+
+`GetCountryGeographicRegions` returns `GeographicRegions[]` with `GeoRegionLevel`
+(1 = suburb), `GeoRegionId` and `Name`. The adapter resolves each site's `G1` there.
+
+If that call fails or a site has no known `G1`, prices are still collected and
+`data/lib/suburbs.js` infers the suburb from the G-NAF locality index
+(`au-suburbs.json`), using the address, station name, postcode and coordinates.
+An inferred suburb only fills a blank in the catalog.
+
+## Implausible prices
+
+Retailers sometimes report a misplaced decimal (22.5 c/L for 225 c/L) or a 99.9 c/L
+placeholder. `data/lib/plausibility.js` drops a station price before aggregation when
+it is outside 50–500 c/L (LPG 20–300 c/L) or below 65% of that fuel's statewide median.
+
 ## FuelId mapping
 
 | FuelId | Canon | Name |
 | --- | --- | --- |
 | 2 | U91 | Unleaded |
 | 3 | DSL | Diesel |
+| 4 | LPG | LPG |
 | 5 | P95 | Premium 95 |
 | 8 | P98 | Premium 98 |
 | 12 | E10 | E10 |
 | 14 | PDSL | Premium Diesel |
 
-LPG (4) and E85 (19) exist but are outside v1 canon.
+E85 (19) exists but is outside v1 canon.
 
 ## Station counts (2026-09-02)
 

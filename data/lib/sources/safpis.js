@@ -15,6 +15,7 @@
 // once per minute; our daily job is well inside that.
 
 const { stateFromPostcode } = require('../regions');
+const { inferSuburb, formatSuburb } = require('../suburbs');
 
 const BASE = 'https://fppdirectapi-prod.safuelpricinginformation.com.au';
 
@@ -26,6 +27,7 @@ const STATES = ['SA'];
 const COUNTRY_ID = 21;
 const GEO_LEVEL = 3;
 const GEO_ID = 4;
+const GEO_LEVEL_SUBURB = 1;
 
 const PRICE_UNAVAILABLE = 9999;
 
@@ -61,9 +63,9 @@ function authHeaders(token) {
   };
 }
 
-async function get(path) {
+async function get(path, opts) {
   const token = requireToken();
-  const res = await fetch(`${BASE}${path}`, { headers: authHeaders(token) });
+  const res = await fetch(`${BASE}${path}`, { headers: authHeaders(token), ...opts });
   if (res.status === 401 || res.status === 403) {
     throw new Error(`SAFPIS auth failed with HTTP ${res.status}`);
   }
@@ -75,6 +77,26 @@ function num(v) {
   if (v === null || v === undefined || v === '') return null;
   const n = Number(v);
   return Number.isFinite(n) ? n : null;
+}
+
+// Site records carry only a suburb id (G1). Names are optional metadata, so a
+// failure here must not cost the day's prices.
+async function fetchSuburbNames(notes) {
+  const names = new Map();
+  try {
+    const body = await get(`/Subscriber/GetCountryGeographicRegions?countryId=${COUNTRY_ID}`, {
+      signal: AbortSignal.timeout(30000),
+    });
+    for (const r of (body && body.GeographicRegions) || []) {
+      if (!r || Number(r.GeoRegionLevel) !== GEO_LEVEL_SUBURB) continue;
+      const name = formatSuburb(r.Name);
+      if (name) names.set(Number(r.GeoRegionId), name);
+    }
+    if (!names.size) notes.push('no suburb names in geographic regions');
+  } catch (err) {
+    notes.push(`suburb names unavailable (${err.message})`);
+  }
+  return names;
 }
 
 /**
@@ -94,6 +116,9 @@ async function fetchStations() {
     `/Price/GetSitesPrices?countryId=${COUNTRY_ID}&geoRegionLevel=${GEO_LEVEL}&geoRegionId=${GEO_ID}`
   );
 
+  const notes = [];
+  const suburbNames = await fetchSuburbNames(notes);
+
   const sites = new Map();
   for (const s of sitesBody.S || []) {
     const siteId = s.S;
@@ -108,7 +133,7 @@ async function fetchStations() {
       name: s.N || '',
       brand: brands[s.B] || '',
       address: s.A || '',
-      suburb: '',
+      suburb: suburbNames.get(num(s.G1)) || '',
       postcode,
       state: 'SA',
       lat: num(s.Lat),
@@ -133,6 +158,17 @@ async function fetchStations() {
 
   const stations = [...sites.values()].filter((s) => Object.keys(s.prices).length > 0);
 
+  let inferred = 0;
+  for (const st of stations) {
+    if (st.suburb) continue;
+    st.suburb = inferSuburb(st);
+    if (st.suburb) {
+      st.suburbInferred = true;
+      inferred++;
+    }
+  }
+  const withSuburb = stations.filter((s) => s.suburb).length;
+
   return {
     source: NAME,
     attribution: ATTRIBUTION,
@@ -143,6 +179,8 @@ async function fetchStations() {
     stations,
     notes: [
       `sites: ${(sitesBody.S || []).length}, prices joined: ${priceRows}, with fuel: ${stations.length}`,
+      ...notes,
+      `suburbs: ${withSuburb - inferred} from API, ${inferred} inferred, ${stations.length - withSuburb} missing`,
     ],
   };
 }
