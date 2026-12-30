@@ -5644,7 +5644,12 @@ function renderSelectedStationDetail(st) {
   }
 
   const price = priceMap[fuel] ?? stationFuelPrice(st, fuel);
-  const latest = chartCycleCtx.series?.[chartCycleCtx.series.length - 1];
+  let latest = chartCycleCtx.series?.[chartCycleCtx.series.length - 1];
+  const chartState = document.getElementById('stateSelect')?.value;
+  if (latest && Plausibility.screens(chartState) && (latest.min == null || latest.max == null)) {
+    const board = publishedScopeFuelBand(fuel, chartState, scope);
+    if (board) latest = { ...latest, min: latest.min ?? board.low, max: latest.max ?? board.high };
+  }
   const band = stationVsLatestBand(price, latest);
   if (band && price != null) {
     if (band.side === 'below') {
