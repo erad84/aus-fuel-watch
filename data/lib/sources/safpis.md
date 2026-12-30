@@ -66,6 +66,7 @@ An inferred suburb only fills a blank in the catalog.
 Retailers sometimes report a misplaced decimal (22.5 c/L for 225 c/L) or a 99.9 c/L
 placeholder. `data/lib/plausibility.js` drops a station price before aggregation when
 it is outside 50–500 c/L (LPG 20–300 c/L) or below 65% of that fuel's statewide median.
+The watch companion and viewer apply the same limits to older recorded days when reading them.
 
 ## FuelId mapping
 

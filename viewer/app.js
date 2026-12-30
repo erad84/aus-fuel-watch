@@ -594,6 +594,10 @@ async function fetchJson(url, opts = {}) {
   return res.json();
 }
 
+function tenthsOrNull(v) {
+  return v != null ? v / 10 : null;
+}
+
 function expandFileSeries(file, fuel, scope) {
   const fuels = fuelsForScope(file, scope);
   const s = fuels?.[fuel];
@@ -624,8 +628,8 @@ function expandFileSeries(file, fuel, scope) {
       gmean: s.gmean?.[i] != null ? s.gmean[i] / 10 : null,
       mode: s.mode?.[i] != null ? s.mode[i] / 10 : null,
       med: s.med?.[i] != null ? s.med[i] / 10 : null,
-      min: s.min?.[i] != null ? s.min[i] / 10 : null,
-      max: s.max?.[i] != null ? s.max[i] / 10 : null,
+      min: tenthsOrNull(Plausibility.seriesValue(file, s, fuel, 'min', i)),
+      max: tenthsOrNull(Plausibility.seriesValue(file, s, fuel, 'max', i)),
       n: s.n?.[i] ?? null,
     });
   }
@@ -681,7 +685,7 @@ function preferredScope(file, fuel) {
   return file.defaultScope || file.granularity || 'metro';
 }
 
-function mergeArchiveIntoSeries(archiveByFuel, fuel, dayMap) {
+function mergeArchiveIntoSeries(archiveByFuel, fuel, dayMap, state) {
   const arch = archiveByFuel[fuel];
   if (!arch) return;
   for (const [date, row] of Object.entries(arch)) {
@@ -692,8 +696,12 @@ function mergeArchiveIntoSeries(archiveByFuel, fuel, dayMap) {
         gmean: row.gmean != null ? row.gmean / 10 : null,
         mode: row.mode != null ? row.mode / 10 : null,
         med: row.med != null ? row.med / 10 : null,
-        min: row.min / 10,
-        max: row.max / 10,
+        min: Plausibility.screens(state)
+          ? tenthsOrNull(Plausibility.rowValue(state, fuel, row, 'min'))
+          : row.min / 10,
+        max: Plausibility.screens(state)
+          ? tenthsOrNull(Plausibility.rowValue(state, fuel, row, 'max'))
+          : row.max / 10,
         n: row.n,
       };
     }
@@ -726,7 +734,7 @@ function buildMergedSeries(file, archiveByFuel, fuel, scope) {
   // Monthly archives are a single series (often the import/primary granularity —
   // e.g. FuelCheck NSW is statewide). Always fill date gaps so 120/180d metro
   // charts can extend past the live window; live scope rows still win on overlap.
-  mergeArchiveIntoSeries(archiveByFuel, fuel, dayMap);
+  mergeArchiveIntoSeries(archiveByFuel, fuel, dayMap, file.state);
   for (const p of expandFileSeries(file, fuel, sc)) dayMap[p.date] = p;
   return Object.values(dayMap).sort((a, b) => (a.date < b.date ? -1 : 1));
 }
@@ -1867,7 +1875,8 @@ async function loadPublishedDay(state, iso) {
     return publishedStationCache.days[key];
   }
   try {
-    const day = await fetchJson(`${baseUrl()}/v1/stations/${state}/days/${iso}.json`);
+    const raw = await fetchJson(`${baseUrl()}/v1/stations/${state}/days/${iso}.json`);
+    const day = Plausibility.screenDayFile(state, raw);
     publishedStationCache.days[key] = day;
     return day;
   } catch (_) {

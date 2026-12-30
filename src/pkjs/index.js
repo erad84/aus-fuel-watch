@@ -2,6 +2,8 @@
  * Aus Fuel Watch — PebbleKit JS companion
  * Fetches GitHub Pages v1 data (3h cache), builds watch payload, handles GPS lists.
  */
+var plausibility = require('./plausibility');
+
 var DATA_BASE = 'https://erad84.github.io/aus-fuel-watch';
 var CONFIG_URL = DATA_BASE + '/viewer/settings.html';
 var CACHE_PREFIX = 'afw.cache.';
@@ -471,11 +473,16 @@ function seriesMinMaxTenths(stateFile, scope, fuel) {
   var low = null;
   var high = null;
   if (!series) return { low: low, high: high };
+  var screened = plausibility.screens(stateFile && stateFile.state);
   if (Array.isArray(series)) {
-    series.forEach(function (row) {
+    series.forEach(function (row, idx) {
       if (!row || typeof row === 'number') return;
       var mn = row.min != null ? row.min : row.avg;
       var mx = row.max != null ? row.max : row.avg;
+      if (screened) {
+        if (row.min != null) mn = plausibility.seriesValue(stateFile, series, fuel, 'min', idx);
+        if (row.max != null) mx = plausibility.seriesValue(stateFile, series, fuel, 'max', idx);
+      }
       if (typeof mn === 'number' && isFinite(mn)) low = low == null ? mn : Math.min(low, mn);
       if (typeof mx === 'number' && isFinite(mx)) high = high == null ? mx : Math.max(high, mx);
     });
@@ -488,8 +495,19 @@ function seriesMinMaxTenths(stateFile, scope, fuel) {
   for (var i = start; i < mins.length; i++) {
     var mn2 = mins[i];
     var mx2 = maxs[i];
+    if (screened) {
+      mn2 = plausibility.seriesValue(stateFile, series, fuel, 'min', i);
+      mx2 = plausibility.seriesValue(stateFile, series, fuel, 'max', i);
+    }
     if (typeof mn2 === 'number' && isFinite(mn2)) low = low == null ? mn2 : Math.min(low, mn2);
     if (typeof mx2 === 'number' && isFinite(mx2)) high = high == null ? mx2 : Math.max(high, mx2);
+  }
+  /* Every recorded low was implausible: anchor the bar on the lowest mean. */
+  if (screened && low == null) {
+    var avgs = (series.avg || []).slice(start).filter(function (v) {
+      return typeof v === 'number' && isFinite(v);
+    });
+    if (avgs.length) low = Math.min.apply(null, avgs);
   }
   return { low: low, high: high };
 }
@@ -545,7 +563,14 @@ function snapshotScope(stateFile, scope) {
 function snapshotCheapest(stateFile, scope, fuel) {
   var snap = snapshotScope(stateFile, scope);
   var f = snap && snap.fuels && snap.fuels[fuel];
-  return f && f.cheapest ? f.cheapest : null;
+  var cheap = f && f.cheapest ? f.cheapest : null;
+  if (cheap && plausibility.screens(stateFile.state)) {
+    var series = scopeFuelBlock(stateFile, scope, fuel);
+    var last = series && series.avg ? series.avg.length - 1 : -1;
+    var ref = last >= 0 ? plausibility.referenceAt(stateFile, series, fuel, last) : null;
+    if (!plausibility.plausible(fuel, cheap.price, ref)) return null;
+  }
+  return cheap;
 }
 
 function snapshotCompare(stateFile, scope, key) {
@@ -713,7 +738,12 @@ function latestDayIso(stateFile) {
 }
 
 /** Day file → { id: {U91:tenths,...} } */
-function dayPriceMap(day) {
+function dayPriceMap(day, state) {
+  var map = rawDayPriceMap(day);
+  return plausibility.screenPriceMap(state || (day && day.state), map);
+}
+
+function rawDayPriceMap(day) {
   var map = {};
   if (!day) return map;
   if (day.stations && typeof day.stations === 'object' && !Array.isArray(day.stations)) {
@@ -1001,7 +1031,7 @@ function pushGraph(prefs, stateFile) {
   }).then(function (days) {
     var stationVals = [];
     for (var i = 0; i < days.length; i++) {
-      var map = dayPriceMap(days[i]);
+      var map = dayPriceMap(days[i], state);
       var prices = map[fav.id];
       var tenths = prices && prices[fuel];
       if (typeof tenths === 'number' && isFinite(tenths)) stationVals.push(tenths / 10);
@@ -1150,7 +1180,7 @@ function loadCatalogAndLatestDay(state, stateFile) {
       })
     : Promise.resolve(null);
   return Promise.all([catalogP, dayP]).then(function (pair) {
-    return { catalog: pair[0], day: pair[1], priceMap: dayPriceMap(pair[1]) };
+    return { catalog: pair[0], day: pair[1], priceMap: dayPriceMap(pair[1], state) };
   });
 }
 
@@ -1339,6 +1369,7 @@ if (typeof module !== 'undefined') {
     titleFor: titleFor,
     scopeTitle: scopeTitle,
     dayPriceMap: dayPriceMap,
+    buildMainPayload: buildMainPayload,
     latestDayIso: latestDayIso,
     latestSeriesDayIso: latestSeriesDayIso,
     snapshotBoardFresh: snapshotBoardFresh,

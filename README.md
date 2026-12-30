@@ -63,6 +63,11 @@ same range, or below 65% of the statewide median for that fuel, is left out of t
 aggregates and station board. If more than 10% of a fuel's prices fail, none are dropped
 and the gates above decide. Earlier days are never rewritten.
 
+Days recorded before that screening keep their original values. The watch companion and
+the viewer apply the same limits when reading them (`src/pkjs/plausibility.js` and
+`viewer/plausibility.js`, which must stay identical). An implausible daily minimum or
+maximum is ignored, and implausible station prices are left out.
+
 ## The fuel price cycle, and what state-wide data can actually tell us
 
 City fuel prices are a sawtooth: a hike of 20 to 40 c/L overnight, then a slow drift down. That
@@ -163,7 +168,7 @@ node --env-file=.env data/collect.js --dry-run
 node --env-file=.env data/seed/verify-source.js fuelcheck
 
 # Run the pipeline tests
-node --test data/test/sa-collect.test.js
+node --test data/test/*.test.js
 ```
 
 ## One-time repository setup

@@ -132,4 +132,17 @@ assert.strictEqual(
   '2026-09-16'
 );
 
+/* Implausible recorded SA minimums must not set the rank bar. */
+function lowState(code, mins) {
+  var s = { avg: [2000, 2000, 2000], med: [2000, 2000, 2000], min: mins, max: [2300, 2300, 2300], n: [300, 300, 300] };
+  return { state: code, start: '2026-12-05', scopes: { metro: { U91: s }, state: { U91: s } } };
+}
+var saPrefs = Object.assign(mod.emptyPrefs(), { homeState: 'SA' });
+assert.strictEqual(mod.buildMainPayload(saPrefs, lowState('SA', [1800, 225, 999]), null, null).BAR_LOW, 1800);
+assert.strictEqual(mod.buildMainPayload(saPrefs, lowState('SA', [225, 225, 225]), null, null).BAR_LOW, 2000);
+assert.strictEqual(mod.buildMainPayload(saPrefs, lowState('VIC', [1800, 225, 999]), null, null).BAR_LOW, 225);
+assert.strictEqual(mod.buildMainPayload(saPrefs, lowState('SA', [1800, 225, 999]), null, null).BAR_HIGH, 2300);
+var saDay = mod.dayPriceMap({ state: 'SA', s: [['a', { U91: 225 }], ['b', { U91: 1900 }]] });
+assert.deepStrictEqual(saDay, { b: { U91: 1900 } });
+
 console.log('pkjs tests ok');

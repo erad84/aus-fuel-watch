@@ -6,6 +6,9 @@
 // price (22.5 c/L for 225 c/L) barely moves that average but becomes the
 // published minimum and the "cheapest" station, so individual prices are
 // screened before aggregation.
+//
+// src/pkjs/plausibility.js and viewer/plausibility.js mirror these limits for
+// days recorded earlier. Change them together.
 
 const { FUELS } = require('./fuels');
 
