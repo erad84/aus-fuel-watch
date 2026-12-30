@@ -1,6 +1,6 @@
 {
   "source": "NYMEX Singapore Mogas 95 / Gasoil (Platts) delayed settles; history reshaped from AIP weekly + Brent; FX Yahoo AUDUSD",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "symbols": {
     "mogas95": "NYMEX:AV01!",
     "gasoil": "NYMEX:SGB1!"
@@ -10,11 +10,11 @@
     "min": 5,
     "max": 21,
     "byState": {
-      "NSW": 19,
-      "VIC": 17,
+      "NSW": 21,
+      "VIC": 18,
       "QLD": 21,
-      "WA": 18,
-      "SA": 17,
+      "WA": 20,
+      "SA": 18,
       "TAS": 20,
       "NT": 21,
       "ACT": 21
@@ -4066,17 +4066,27 @@
       "gasoil": 121.2,
       "gasoilSource": "cme",
       "gasoilUsd": 125.368,
-      "fxAudUsd": 0.650872
+      "fxAudUsd": 0.65147
+    },
+    {
+      "date": "2026-12-30",
+      "mogas95": 114.6,
+      "mogas95Source": "cme",
+      "mogas95Usd": 118.469,
+      "gasoil": 121.3,
+      "gasoilSource": "cme",
+      "gasoilUsd": 125.368,
+      "fxAudUsd": 0.650195
     }
   ],
   "lastFetch": {
-    "at": "2026-12-29T03:48:27.910Z",
-    "liveIso": "2026-12-29",
+    "at": "2026-12-30T01:59:50.639Z",
+    "liveIso": "2026-12-30",
     "mogas95Usd": 118.469,
     "gasoilUsd": 125.368,
-    "dayCount": 432,
-    "mogasCmeDays": 72,
-    "gasoilCmeDays": 72
+    "dayCount": 433,
+    "mogasCmeDays": 73,
+    "gasoilCmeDays": 73
   },
-  "lagCalibUpdated": "2026-12-29T03:48:28.087Z"
+  "lagCalibUpdated": "2026-12-30T01:59:50.802Z"
 }
