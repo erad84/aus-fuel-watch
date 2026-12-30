@@ -132,4 +132,53 @@ assert.strictEqual(
   '2026-09-16'
 );
 
-console.log('pkjs tests ok');
+/* Implausible recorded SA minimums must not set the rank bar. */
+function lowState(code, mins, start) {
+  var s = { avg: [2000, 2000, 2000], med: [2000, 2000, 2000], min: mins, max: [2300, 2300, 2300], n: [300, 300, 300] };
+  return { state: code, start: start || '2030-01-01', scopes: { metro: { U91: s }, state: { U91: s } } };
+}
+var saPrefs = Object.assign(mod.emptyPrefs(), { homeState: 'SA' });
+assert.strictEqual(mod.buildMainPayload(saPrefs, lowState('SA', [1800, 225, 999]), null, null).BAR_LOW, 1800);
+assert.strictEqual(mod.buildMainPayload(saPrefs, lowState('SA', [225, 225, 225]), null, null).BAR_LOW, 2000);
+assert.strictEqual(mod.buildMainPayload(saPrefs, lowState('VIC', [1800, 225, 999]), null, null).BAR_LOW, 225);
+assert.strictEqual(mod.buildMainPayload(saPrefs, lowState('SA', [1800, 225, 999]), null, null).BAR_HIGH, 2300);
+var saDay = mod.dayPriceMap({ state: 'SA', s: [['a', { U91: 225 }], ['b', { U91: 1900 }]] });
+assert.deepStrictEqual(saDay, { b: { U91: 1900 } });
+
+/* Bundled table replaces a bad low with that day's genuine board low. */
+assert.strictEqual(
+  mod.buildMainPayload(saPrefs, lowState('SA', [1800, 225, 1800], '2026-12-23'), null, null).BAR_LOW,
+  1499
+);
+
+/* Days outside the table: today's board is reused, older ones fetched once. */
+var gapState = lowState('SA', [225, 225, 225]);
+var gapCatalog = { stations: { a: { lat: -34.9, lng: 138.6 }, b: { lat: -34.9, lng: 138.6 } } };
+var fetched = [];
+global.fetch = function (url) {
+  fetched.push(url);
+  if (url.indexOf('2030-01-01') > 0) return Promise.resolve({ ok: false, status: 404 });
+  return Promise.resolve({
+    ok: true,
+    json: function () {
+      return { s: [['a', { U91: 225 }], ['b', { U91: 1700 }]] };
+    },
+  });
+};
+var gapPack = { catalog: gapCatalog, day: {}, priceMap: { b: { U91: 1750 } } };
+mod
+  .fillMissingLows(saPrefs, 'SA', gapState, gapPack)
+  .then(function () {
+    assert.strictEqual(fetched.length, 2);
+    assert.strictEqual(mod.buildMainPayload(saPrefs, gapState, null, null).BAR_LOW, 1700);
+    fetched = [];
+    return mod.fillMissingLows(saPrefs, 'SA', gapState, gapPack);
+  })
+  .then(function () {
+    assert.strictEqual(fetched.length, 1);
+    console.log('pkjs tests ok');
+  })
+  .catch(function (err) {
+    console.error(err);
+    process.exit(1);
+  });

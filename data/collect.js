@@ -22,6 +22,7 @@ const fs = require('fs');
 const path = require('path');
 const sources = require('./lib/sources');
 const aggregate = require('./lib/aggregate');
+const plausibility = require('./lib/plausibility');
 const history = require('./lib/history');
 const stationHistory = require('./lib/stationHistory');
 const cyclefit = require('./lib/cyclefit');
@@ -41,11 +42,6 @@ const MIN_STATIONS_LPG = 8;
 const MIN_STATIONS_LPG_SAMPLED = 3;
 const MIN_COVERAGE_RATIO = 0.6;
 const MAX_DAILY_MOVE = 500;
-const MIN_PLAUSIBLE = 500;
-const MAX_PLAUSIBLE = 5000;
-// Autogas sits well below ULP; allow down to 20c/L.
-const MIN_PLAUSIBLE_LPG = 200;
-const MAX_PLAUSIBLE_LPG = 3000;
 const REANCHOR_MIN_DAYS = 45;
 
 function fmt(tenths) {
@@ -68,8 +64,7 @@ function checkReading(file, fuel, iso, reading, premiumInverted, opts) {
   if (scope === 'regional') minN = Math.min(minN, 10);
 
   if (reading.avg === null) return 'avg missing or non-numeric';
-  const minP = fuel === 'LPG' ? MIN_PLAUSIBLE_LPG : MIN_PLAUSIBLE;
-  const maxP = fuel === 'LPG' ? MAX_PLAUSIBLE_LPG : MAX_PLAUSIBLE;
+  const { min: minP, max: maxP } = plausibility.bounds(fuel);
   if (reading.avg < minP || reading.avg > maxP) {
     return `avg ${fmt(reading.avg)}c outside plausible range`;
   }
@@ -157,12 +152,16 @@ async function fetchAllStations() {
   const attributions = [];
   const notes = [];
   const sampledStates = new Set();
+  const sourceByState = {};
 
   for (const adapter of sources.stationSources()) {
     try {
       const snap = await adapter.fetchStations();
       stations.push(...snap.stations);
-      if (snap.attribution) attributions.push(snap.attribution);
+      if (snap.attribution) {
+        attributions.push(snap.attribution);
+        for (const st of snap.states || []) sourceByState[st] = snap.attribution;
+      }
       for (const st of snap.sampled || []) sampledStates.add(st);
       for (const n of snap.notes || []) notes.push(`${adapter.NAME}: ${n}`);
     } catch (err) {
@@ -170,7 +169,7 @@ async function fetchAllStations() {
     }
   }
 
-  return { stations, attributions, notes, sampledStates };
+  return { stations, attributions, notes, sampledStates, sourceByState };
 }
 
 function readingsFromPetrolmate(state, snap) {
@@ -200,9 +199,24 @@ async function main() {
   void catchup;
   const dryRun = args.includes('--dry-run');
 
-  const { stations, attributions, notes: srcNotes, sampledStates } = await fetchAllStations();
+  const fetched = await fetchAllStations();
+  const { attributions, notes: srcNotes, sampledStates, sourceByState } = fetched;
+  let stations = fetched.stations;
   console.log(`station rows: ${stations.length}`);
   for (const n of srcNotes) console.log(`  ${n}`);
+
+  // Screen before aggregating so both the series and the station board are clean.
+  const acceptsByState = {};
+  for (const state of plausibility.SCREENED_STATES) {
+    const own = stations.filter((s) => s.state === state);
+    if (!own.length) continue;
+    const screened = plausibility.screenStations(own);
+    acceptsByState[state] = screened.accepts;
+    stations = stations.filter((s) => s.state !== state).concat(screened.stations);
+    for (const d of screened.dropped) {
+      console.log(`  ${state}: dropped implausible ${d.fuel} ${fmt(d.price)}c at ${d.name || d.id}`);
+    }
+  }
 
   const agg = aggregate.aggregate(stations);
   const stationStates = new Set(Object.keys(agg));
@@ -268,6 +282,8 @@ async function main() {
       readings.P95.avg > readings.P98.avg;
 
     const notes = [];
+    const wroteBefore = wrote;
+    const skippedBefore = skipped;
 
     for (const scope of history.SCOPES) {
       const scopeReadings = scopedReadings[scope] || {};
@@ -312,6 +328,7 @@ async function main() {
       const stateStations = stations.filter((s) => s.state === state);
       const stWrite = stationHistory.writeDay(DOCS_DIR, state, day, stateStations, {
         freshen: true,
+        accepts: acceptsByState[state],
       });
       if (stWrite.wrote) {
         stationDaysWrote++;
@@ -335,6 +352,10 @@ async function main() {
     } else {
       file.sourceGeneratedAt = file.generated;
     }
+    // Name the source behind the readings this run actually wrote. A fallback
+    // that only tops up a day already collected keeps the earlier name.
+    const source = fromStations ? sourceByState[state] : petrolmateSnap && petrolmateSnap.attribution;
+    if (source && wrote > wroteBefore && skipped === skippedBefore) file.source = source;
     file.attribution = attributionParts.join('; ');
 
     console.log(

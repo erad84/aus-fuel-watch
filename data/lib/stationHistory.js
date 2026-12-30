@@ -182,6 +182,8 @@ function isDayEmpty(docsDir, state, iso) {
  *   day only fill fuels that are still null.
  * opts.freshen (collect): merge into an existing day — overwrite any fuel present
  *   in this census; leave stations/fuels absent from the fetch unchanged.
+ * opts.accepts (freshen only): (fuel, price) => boolean. Earlier same-day prices
+ *   it rejects are removed.
  *
  * @returns {{ wrote: boolean, stations: number }}
  */
@@ -200,6 +202,18 @@ function writeDay(docsDir, state, iso, stations, opts) {
   const catalog = loadCatalog(docsDir, state);
   let n = 0;
   let changed = 0;
+  let suburbsFilled = 0;
+
+  if (freshen && typeof opts.accepts === 'function') {
+    for (const [id, prev] of map) {
+      for (const [f, v] of Object.entries(prev)) {
+        if (opts.accepts(f, v)) continue;
+        delete prev[f];
+        changed++;
+      }
+      if (!Object.keys(prev).length) map.delete(id);
+    }
+  }
 
   for (const st of stations) {
     if (!st || st.state !== state) continue;
@@ -231,13 +245,21 @@ function writeDay(docsDir, state, iso, stations, opts) {
       changed += Object.keys(slim).length;
     }
 
-    catalog.stations[id] = mergeCatalogEntry(catalog.stations[id], catalogMetaFromStation(st));
+    const known = catalog.stations[id];
+    const meta = catalogMetaFromStation(st);
+    // A guessed suburb only fills a gap; it never replaces a recorded one.
+    if (st.suburbInferred && known && known.suburb) meta.suburb = '';
+    if (meta.suburb && !(known && known.suburb)) suburbsFilled++;
+    catalog.stations[id] = mergeCatalogEntry(known, meta);
     n++;
   }
 
   if (!map.size) return { wrote: false, stations: 0 };
   // Existing day with nothing new (fill) or unchanged (freshen).
-  if (existed && changed === 0) return { wrote: false, stations: 0 };
+  if (existed && changed === 0) {
+    if (freshen && suburbsFilled) saveCatalog(docsDir, state, catalog);
+    return { wrote: false, stations: 0 };
+  }
 
   const p = dayPath(docsDir, state, iso);
   fs.mkdirSync(path.dirname(p), { recursive: true });
