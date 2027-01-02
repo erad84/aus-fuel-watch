@@ -1,6 +1,6 @@
 {
   "source": "AIP weekly (Argus) curated; ACCC fills gaps",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "lagDays": {
     "default": 10,
     "min": 7,
@@ -472,7 +472,7 @@
     }
   ],
   "lastFetch": {
-    "at": "2027-01-01T01:58:12.002Z",
+    "at": "2027-01-02T02:08:59.069Z",
     "pdfCandidates": 61,
     "pdfsParsed": 61,
     "parsedRows": 122
